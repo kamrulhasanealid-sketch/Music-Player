@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
+<html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lyric Player</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -15,14 +13,17 @@ body{background:radial-gradient(120% 90% at 50% 40%,transparent,rgba(0,0,0,.7)),
 .row{position:absolute;left:0;white-space:nowrap;font:400 clamp(32px,7.2vw,46px)/1.3 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--accent);transition:opacity .8s,filter .8s}
 .row span{display:inline-block;padding-right:.5em}
 #stage{position:fixed;inset:0;display:grid;place-items:center;padding:16px}
-#card{position:relative;overflow:hidden;width:min(580px,94vw);padding:22px 24px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.25);color:var(--text);backdrop-filter:blur(var(--cardBlur));-webkit-backdrop-filter:blur(var(--cardBlur));box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#card{position:relative;overflow:hidden;width:min(580px,94vw);padding:22px 24px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.25);color:var(--text);
+ backdrop-filter:blur(var(--cardBlur));-webkit-backdrop-filter:blur(var(--cardBlur));box-shadow:0 30px 80px rgba(0,0,0,.5)}
 #cardImg,#cardTint{position:absolute;inset:0;background:center/cover}
 #cardTint{background:var(--card);opacity:var(--cardA)}
 .in{position:relative;text-shadow:0 2px 10px var(--shadow)}
 .meta b{display:block;font-size:15px}.meta small{opacity:.75}
 #lines{min-height:10em;margin-top:18px}
 #cur{font-size:clamp(24px,5.4vw,34px);font-weight:800;line-height:1.35}
-.w{--p:0%;display:inline-block;color:transparent;text-shadow:none;background:linear-gradient(90deg,var(--text) var(--p),color-mix(in srgb,var(--text) 38%,transparent) var(--p));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 6px var(--shadow));transition:transform .15s}
+.w{--p:0%;display:inline-block;color:transparent;text-shadow:none;
+ background:linear-gradient(90deg,var(--text) var(--p),color-mix(in srgb,var(--text) 38%,transparent) var(--p));
+ -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 6px var(--shadow));transition:transform .15s}
 .w.now{transform:translateY(-2px) scale(1.05)}
 #nxt{margin-top:.8em;font-size:clamp(18px,4vw,25px);font-weight:600;opacity:.6}
 #bar{width:100%;accent-color:var(--text);margin:14px 0 8px}
@@ -44,9 +45,12 @@ textarea{height:130px}input[type=range]{width:100%}input[type=file]{width:100%;f
 #syncLine{font-size:clamp(24px,5vw,38px);font-weight:800;margin:30px 0 12px}
 #tap{width:min(500px,100%);height:100px;font-size:20px;margin-top:20px}
 #sync .btns{justify-content:center}
+select{width:100%;background:#2b0a0c;color:#fff;border:1px solid #66282b;border-radius:8px;padding:9px}
+progress{width:100%;margin-top:10px;accent-color:#ff3b3b}
+#expLink{display:block;margin-top:10px;color:#ffb3b3;font-weight:700}
+[hidden]{display:none!important}
 body.hide #cog,body.hide #bar,body.hide .ctl{opacity:0}
-</style>
-</head>
+</style></head>
 <body>
 <div id="bg"><div id="track"></div></div>
 <div id="stage"><div id="card">
@@ -66,13 +70,15 @@ body.hide #cog,body.hide #bar,body.hide .ctl{opacity:0}
  <div class="hint" id="durInfo">Gaaner length: —</div>
  <label>Lyrics file (.lrc / .txt)</label><input type="file" id="lrcFile" accept=".lrc,.txt,text/plain">
  <label>Lyrics (ekhane edit/paste-o kora jay)</label><textarea id="lyrics"></textarea>
- <div class="two">
-  <div><label>Gaaner naam</label><input type="text" id="title"></div>
-  <div><label>Shilpi</label><input type="text" id="artist"></div>
- </div>
+ <div class="two"><div><label>Gaaner naam</label><input type="text" id="title"></div><div><label>Shilpi</label><input type="text" id="artist"></div></div>
  <div class="btns"><button class="primary" id="find">🔍 Lyrics khojo</button></div>
  <div class="hint" id="findMsg">Gaaner naam (ar shilpi) likhe khojo. Internet lagbe. Source: LRCLIB</div>
  <div id="results"></div>
+
+ <h2>Tap chara word-by-word</h2>
+ <div class="btns"><button class="primary" id="findWord">🎤 Word-by-word khojo</button><button id="lrcsong">🤖 LrcSong (AI) kholo ↗</button></div>
+ <div class="hint" id="wordMsg">1) Upore gaaner naam likhe "Word-by-word khojo" chapo (source: SyncLRC). 2) Na pele LrcSong-e audio upload kore "Enhanced LRC" download koro, tarpor upore "Lyrics file"-e dao.</div>
+ <div id="wordResults"></div>
 
  <h2>Timing</h2>
  <div class="two">
@@ -80,22 +86,20 @@ body.hide #cog,body.hide #bar,body.hide .ctl{opacity:0}
   <div><label>Lyrics shesh (optional)</label><input type="text" id="end" placeholder="gaaner shesh"></div>
  </div>
  <audio id="audio" controls preload="auto" style="width:100%;margin-top:10px"></audio>
- <div class="btns">
-  <button id="setStart">⇤ Ekhonkar time = shuru</button>
-  <button id="setEnd">Ekhonkar time = shesh ⇥</button>
- </div>
+ <div class="btns"><button id="setStart">⇤ Ekhonkar time = shuru</button><button id="setEnd">Ekhonkar time = shesh ⇥</button></div>
  <div class="hint">Timestamp wala LRC-te "shuru" khali rakhle file-er time cholbe. Time dile puro lyrics shorey oi time theke shuru hobe. "Shesh" shudhu timestamp chara lyrics-e kaje lage.</div>
- <div class="btns">
-  <button class="primary" id="go">▶ Chalao</button>
-  <button id="goSync">⏱ Word tap-sync</button>
-  <button id="save">⬇ .lrc save</button>
- </div>
- <div class="btns"><button class="primary" id="video">🎥 Video download</button></div>
- <div class="hint">Video download chaple gaan shuru theke chole record hobe. Recording cholakalin tab-ti khola rakhbe.</div>
+ <div class="btns"><button class="primary" id="go">▶ Chalao</button><button id="goSync">⏱ Word tap-sync</button><button id="save">⬇ .lrc save</button></div>
  <div class="hint" id="mode"></div>
 
- <label>Lyrics speed: <b id="spVal"></b> (fast hole bame tano)</label>
- <input type="range" id="speed" min=".5" max="1.5" step=".01" value="1">
+ <label>Lyrics speed: <b id="spVal"></b> (fast hole bame tano)</label><input type="range" id="speed" min=".5" max="1.5" step=".01" value="1">
+
+ <h2>Video download (MP4)</h2>
+ <label>Video size</label>
+ <select id="vSize"><option value="720x1280">Mobile / Reels (720×1280)</option><option value="1080x1920">Mobile Full HD (1080×1920)</option><option value="1280x720">YouTube (1280×720)</option><option value="480x854">Halka / druto (480×854)</option></select>
+ <div class="btns"><button class="primary" id="exp">⬇ Video download</button><button id="expStop" hidden>Batil</button></div>
+ <progress id="expBar" max="1" value="0" hidden></progress>
+ <div class="hint" id="expMsg">Screen record lagbe na. Video frame-by-frame toiri hoy, tai phone slow holeo video atkabe na. Chrome ba Edge bebohar koro, internet lagbe. Toiri howar somoy ei tab khola rakho.</div>
+ <a id="expLink" hidden>📥 File save na hole ekhane chapo</a>
 
  <h2>Design</h2>
  <div class="two">
@@ -117,464 +121,195 @@ body.hide #cog,body.hide #bar,body.hide .ctl{opacity:0}
  <h1>Word tap-sync</h1><div class="hint" id="syncInfo"></div>
  <div id="syncLine"></div><div class="hint" id="syncNext"></div>
  <button class="primary" id="tap">TAP (Space)</button>
- <div class="btns">
-  <button id="syncPlay">Play / Pause</button>
-  <button id="undo">↩ Undo (Backspace)</button>
-  <button id="cancel">Batil</button>
- </div>
+ <div class="btns"><button id="syncPlay">Play / Pause</button><button id="undo">↩ Undo (Backspace)</button><button id="cancel">Batil</button></div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id), audio=$('audio'), root=document.documentElement.style;
 const store={get:k=>{try{return localStorage.getItem('lp_'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('lp_'+k,v)}catch(e){}}};
-let lines=[],active=-2,rows=[],rowH=180,offset=0,sync=null,audioURL,imgURL;
+let lines=[], active=-2, rows=[], rowH=180, offset=0, sync=null, audioURL, imgURL;
 
-/* ---- video export ---- */
-function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
-function hexRgb(v){return v.match(/[\da-f]{2}/gi).map(x=>parseInt(x,16));}
-
-function drawVideoFrame(ctx,W,H,t){
- const css=getComputedStyle(document.documentElement);
- const page=css.getPropertyValue('--page').trim();
- const accent=css.getPropertyValue('--accent').trim();
- const fg=css.getPropertyValue('--text').trim();
- const card=css.getPropertyValue('--card').trim();
- const rgba=(c,a)=>{const [r,g,b]=hexRgb(c);return `rgba(${r},${g},${b},${a})`;};
-
- ctx.fillStyle=page;ctx.fillRect(0,0,W,H);
-
- const shade=ctx.createRadialGradient(W/2,H*.4,0,W/2,H*.4,H*.8);
- shade.addColorStop(0,'rgba(0,0,0,0)');
- shade.addColorStop(1,'rgba(0,0,0,.7)');
- ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
-
- const scale=W/1080;
- const fsize=Math.max(32,Math.min(W*.072,46))*scale*1.55;
- ctx.save();
- ctx.globalAlpha=parseFloat(css.getPropertyValue('--bgOp'))||.24;
- ctx.fillStyle=accent;
- ctx.font=`${fsize}px Anton, Impact, sans-serif`;
- ctx.textBaseline='middle';
-
- let idx=-1;
- for(let i=0;i<lines.length;i++)if(lines[i].t<=t)idx=i;
- const mid=idx<0?0:idx;
- const step=fsize*1.55;
- const y0=H/2-(mid*step+step/2);
-
- // Nearby background lyric lines only; cache text widths to reduce frame work.
- for(let i=Math.max(0,mid-12);i<Math.min(lines.length,mid+13);i++){
-  const l=lines[i],y=y0+i*step;
-  if(y<-step||y>H+step)continue;
-  const str=l._bgText||(l._bgText=(l.words.join(' ')+'   ').repeat(4));
-  const ww=l._bgWidth||(l._bgWidth=ctx.measureText(str).width||1);
-  const shift=(t*(i===idx?22:12)*scale)%ww;
-  ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
-  ctx.globalAlpha*=Math.max(.3,1-Math.abs(i-mid)*.12);
-  ctx.filter=i===idx?'none':`blur(${Math.min(Math.abs(i-mid)*.3,2)*scale}px)`;
-  ctx.fillText(str,-shift,y);ctx.restore();
- }
- ctx.restore();
-
- const cw=Math.min(580*scale,W*.94),pad=24*scale;
- const hasLine=idx>=0?lines[idx]:null;
- const next=lines[idx+1];
- const title=$('title').value||'Gaan',artist=$('artist').value;
- const cardH=hasLine?Math.max(340*scale,240*scale+(hasLine.words.length>8?80*scale:0)):260*scale;
- const x=(W-cw)/2,y=(H-cardH)/2,radius=22*scale;
-
- ctx.save();rounded(ctx,x,y,cw,cardH,radius);ctx.clip();
- const image=$('cardImg').style.backgroundImage;
-
- if(image&&imgURL){
-  const im=$('exportImg')||new Image();
-  if(!im.src){im.id='exportImg';im.style.display='none';im.src=imgURL;document.body.appendChild(im);}
-  if(im.complete&&im.naturalWidth){
-   const s=Math.max(cw/im.width,cardH/im.height);
-   ctx.drawImage(im,x+(cw-im.width*s)/2,y+(cardH-im.height*s)/2,im.width*s,im.height*s);
-  }else{ctx.fillStyle=card;ctx.fillRect(x,y,cw,cardH);}
- }else{ctx.fillStyle=card;ctx.fillRect(x,y,cw,cardH);}
-
- ctx.fillStyle=rgba(card,parseFloat(css.getPropertyValue('--cardA'))||.45);
- ctx.fillRect(x,y,cw,cardH);ctx.restore();
-
- ctx.save();
- ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=scale;
- rounded(ctx,x,y,cw,cardH,radius);ctx.stroke();
- ctx.shadowColor=css.getPropertyValue('--shadow');ctx.shadowBlur=10*scale;
- ctx.fillStyle=fg;ctx.textBaseline='top';
- ctx.font=`800 ${15*scale}px Inter, sans-serif`;ctx.fillText(title,x+pad,y+pad);
- ctx.globalAlpha=.75;ctx.font=`${12*scale}px Inter, sans-serif`;
- ctx.fillText(artist,x+pad,y+pad+20*scale);ctx.globalAlpha=1;
-
- const top=y+pad+65*scale,maxW=cw-2*pad;
- ctx.font=`800 ${34*scale}px Inter, sans-serif`;ctx.textBaseline='alphabetic';
-
- if(hasLine){
-  const words=hasLine.words;
-  let wordWidths=words.map(w=>ctx.measureText(w+' ').width);
-  const total=wordWidths.reduce((a,b)=>a+b,0);
-  let fs=34*scale;
-  if(total>maxW){
-   fs*=maxW/total;
-   ctx.font=`800 ${fs}px Inter, sans-serif`;
-   wordWidths=words.map(w=>ctx.measureText(w+' ').width);
-  }
-  let xx=x+pad,yy=top+fs;
-  words.forEach((w,k)=>{
-   const a=hasLine.wt[k],b=hasLine.wt[k+1]??hasLine.end;
-   const p=Math.max(0,Math.min(1,(t-a)/Math.max(.05,b-a)));
-   const ww=wordWidths[k];
-   ctx.fillStyle='rgba(255,255,255,.38)';ctx.fillText(w,xx,yy);
-   ctx.save();ctx.beginPath();ctx.rect(xx,yy-fs,ww*p,fs*1.2);ctx.clip();
-   ctx.fillStyle=fg;ctx.fillText(w,xx,yy);ctx.restore();
-   if(t>=a&&t<b){
-    ctx.save();ctx.translate(xx+ww/2,yy);ctx.scale(1.05,1.05);
-    ctx.fillStyle=fg;ctx.fillText(w,-ww/2,0);ctx.restore();
-   }
-   xx+=ww;
-  });
-  if(next){
-   ctx.globalAlpha=.6;ctx.font=`600 ${25*scale}px Inter, sans-serif`;
-   ctx.fillStyle=fg;ctx.fillText(next.words.join(' '),x+pad,top+fs+52*scale);
-  }
- }
- ctx.restore();
-}
-
-$('video').onclick=async()=>{
- if(!audioURL){alert('Age music file dao');return;}
- if(!build())return;
- const button=$('video');
- button.disabled=true;button.textContent='● Recording…';
-
- try{
-  // Reduced export resolution/FPS to ease recording load.
-  const W=720,H=1280;
-  const canvas=document.createElement('canvas');
-  canvas.width=W;canvas.height=H;
-  const ctx=canvas.getContext('2d',{alpha:false});
-  const stream=canvas.captureStream(24);
-  let ac=audio._exportContext;
-
-  if(!ac){
-   ac=new AudioContext();
-   const src=ac.createMediaElementSource(audio);
-   const dest=ac.createMediaStreamDestination();
-   src.connect(dest);src.connect(ac.destination);
-   audio._exportContext=ac;
-   audio._exportDestination=dest;
-  }
-
-  if(ac.state==='suspended')await ac.resume();
-  audio._exportDestination.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
-
-  const mime=[
-   'video/webm;codecs=vp9,opus',
-   'video/webm;codecs=vp8,opus',
-   'video/webm'
-  ].find(m=>MediaRecorder.isTypeSupported(m));
-  if(!mime)throw Error('Ei browser-e video recording support nei. Chrome/Edge-e khulo.');
-
-  const rec=new MediaRecorder(stream,{
-   mimeType:mime,videoBitsPerSecond:2200000,audioBitsPerSecond:128000
-  });
-  const chunks=[];
-  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-
-  const start=toSec($('start').value)??(lines[0]?.t||0);
-  $('setup').style.display='none';
-  audio.pause();
-  audio.currentTime=Math.max(0,start-2);
-  await audio.play();
-
-  const render=()=>{
-   drawVideoFrame(ctx,W,H,audio.currentTime);
-   if(!audio.paused&&!audio.ended)requestAnimationFrame(render);
-  };
-
-  rec.onstop=()=>{
-   const blob=new Blob(chunks,{type:mime});
-   const a=document.createElement('a');
-   a.href=URL.createObjectURL(blob);
-   a.download=($('title').value||'lyrics')+'.webm';
-   a.click();
-   setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-   stream.getTracks().forEach(tr=>tr.stop());
-   button.disabled=false;button.textContent='🎥 Video download';
-  };
-
-  rec.start();
-  requestAnimationFrame(render);
-  audio.onended=()=>{if(rec.state!=='inactive')rec.stop();};
- }catch(e){
-  alert(e.message||'Video toiri kora gelo na.');
-  button.disabled=false;button.textContent='🎥 Video download';
- }
-};
-
-/* ---- Time and lyrics parsing ---- */
-function toSec(s){
- s=String(s).trim();
- if(!s)return null;
- if(!/^(\d+:)?\d+(\.\d+)?$/.test(s))return NaN;
- const p=s.split(':').map(Number);
- return p.length>1?p[0]*60+p[1]:p[0];
-}
-function stamp(t){
- const c=Math.round(t*100);
- return String(Math.floor(c/6000)).padStart(2,'0')+':'+((c%6000)/100).toFixed(2).padStart(5,'0');
-}
+/* ---- time + parsing (pure) ---- */
+function toSec(s){s=String(s).trim(); if(!s) return null; if(!/^(\d+:)?\d+(\.\d+)?$/.test(s)) return NaN; const p=s.split(':').map(Number); return p.length>1?p[0]*60+p[1]:p[0];}
+function stamp(t){const c=Math.round(t*100); return String(Math.floor(c/6000)).padStart(2,'0')+':'+((c%6000)/100).toFixed(2).padStart(5,'0');}
 const fmt=s=>{s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-
 function parse(raw){
  const out=[];
  raw.split(/\r?\n/).forEach(l=>{
-  l=l.trim();
-  if(!l||/^\[[a-z]+:.*\]$/i.test(l))return;
-  const times=[];let m;
-  while((m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*/))){
-   times.push(+m[1]*60+ +m[2]);
-   l=l.slice(m[0].length);
-  }
-  const words=[],wt=[];let pending=null;
+  l=l.trim(); if(!l||/^\[[a-z]+:.*\]$/i.test(l)) return;
+  const times=[]; let m;
+  while((m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*/))){times.push(+m[1]*60+ +m[2]); l=l.slice(m[0].length);}
+  const words=[], wt=[]; let pending=null;
   l.split(/(<\d+:\d+(?:\.\d+)?>)/).forEach(part=>{
    const tg=part.match(/^<(\d+):(\d+(?:\.\d+)?)>$/);
    if(tg){pending=+tg[1]*60+ +tg[2];return;}
-   part.split(/\s+/).filter(Boolean).forEach(w=>{
-    words.push(w);wt.push(pending);pending=null;
-   });
+   part.split(/\s+/).filter(Boolean).forEach(w=>{words.push(w);wt.push(pending);pending=null;});
   });
-  if(!words.length)return;
+  if(!words.length) return;
   const full=wt.every(x=>x!=null);
-  (times.length?times:[null]).forEach(t=>out.push({
-   t,words,wt:full&&times.length<2?wt:null
-  }));
+  (times.length?times:[null]).forEach(t=>out.push({t,words,wt:full&&times.length<2?wt:null}));
  });
- if(out.every(l=>l.t!=null))out.sort((a,b)=>a.t-b.t);
+ if(out.every(l=>l.t!=null)) out.sort((a,b)=>a.t-b.t);
  return out;
 }
-
 const weight=w=>[...w].length+2;
-function spread(words,from,to){
- const total=words.reduce((a,w)=>a+weight(w),0);
- let s=0;
- return words.map(w=>{
-  const t=from+(to-from)*s/total;
-  s+=weight(w);
-  return t;
- });
-}
+function spread(words,from,to){const total=words.reduce((a,w)=>a+weight(w),0);let s=0;return words.map(w=>{const t=from+(to-from)*s/total;s+=weight(w);return t;});}
 function timeline(ls,start,end,dur){
- if(!ls.length)return [];
+ if(!ls.length) return [];
  const timed=ls.every(l=>l.t!=null);
  let out;
  if(timed){
   const d=start==null?0:start-ls[0].t;
   out=ls.map(l=>({words:l.words,t:l.t+d,wt:l.wt&&l.wt.map(x=>x+d)}));
  }else{
-  const from=start||0,to=end!=null?end:dur;
+  const from=start||0, to=end!=null?end:dur;
   const starts=spread(ls.map(l=>l.words.join(' ')),from,to);
   out=ls.map((l,i)=>({words:l.words,t:starts[i],wt:null}));
  }
  out.forEach((l,i)=>{
   const next=out[i+1]?out[i+1].t:(!timed&&end!=null?end:Math.max(dur,l.t+3));
-  if(l.wt)l.end=Math.min(next,l.wt[l.wt.length-1]+1);
-  else{
-   l.end=timed
-    ?(l.t+(next-l.t)*.95<l.t+8
-      ?l.t+(next-l.t)*.95
-      :Math.min(next,l.t+Math.max(8,l.words.join(' ').length*.2)))
-    :next;
-   l.wt=spread(l.words,l.t,l.end);
-  }
+  if(l.wt){l.end=Math.min(next,l.wt[l.wt.length-1]+1);}
+  else{l.end=timed?l.t+(next-l.t)*.95<l.t+8?l.t+(next-l.t)*.95:Math.min(next,l.t+Math.max(8,l.words.join(' ').length*.2)):next;l.wt=spread(l.words,l.t,l.end);}
  });
  return out;
 }
 
-/* ---- Player UI ---- */
+/* ---- UI ---- */
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function info(){
  const ls=parse($('lyrics').value);
- $('go').disabled=!(audioURL&&ls.length);
- $('goSync').disabled=$('go').disabled;
- $('save').disabled=!ls.length;
- $('mode').textContent=!ls.length?''
-  :ls.every(l=>l.t!=null&&l.wt)?'✓ Word timing ache'
-  :ls.every(l=>l.t!=null)?'Line timing ache. Word-er time andaje; exact korte tap-sync koro.'
-  :'Timestamp nei / oshompurno. Sob time andaje; exact korte tap-sync koro.';
+ $('go').disabled=!(audioURL&&ls.length); $('goSync').disabled=$('go').disabled; $('save').disabled=!ls.length;
+ $('mode').textContent=!ls.length?'':ls.every(l=>l.t!=null&&l.wt)?'✓ Word timing ache':ls.every(l=>l.t!=null)?'Line timing ache. Word-er time andaje; exact korte tap-sync koro.':'Timestamp nei / oshompurno. Sob time andaje; exact korte tap-sync koro.';
 }
 function readTimes(){
- const s=toSec($('start').value),e=toSec($('end').value);
+ const s=toSec($('start').value), e=toSec($('end').value);
  if(Number.isNaN(s)||Number.isNaN(e)){alert('Time m:ss format-e dao, jemon 0:15');return null;}
  if(e!=null&&e<=(s||0)){alert('Shesh time shuru time-er pore hote hobe');return null;}
  return {s,e};
 }
 function build(){
- const tm=readTimes();
- if(!tm)return false;
+ const tm=readTimes(); if(!tm) return false;
  if(!isFinite(audio.duration)){alert('Music file ekhono load hoyni');return false;}
  lines=timeline(parse($('lyrics').value),tm.s,tm.e,audio.duration);
- $('mTitle').textContent=$('title').value||'Gaan';
- $('mArtist').textContent=$('artist').value;
+ $('mTitle').textContent=$('title').value||'Gaan'; $('mArtist').textContent=$('artist').value;
  rowH=Math.max(32,Math.min(innerWidth*.072,46))*1.55;
- $('track').innerHTML='';
- rows=lines.map((l,i)=>{
-  const r=document.createElement('div');
-  r.className='row';r.style.top=i*rowH+'px';
-  r.innerHTML=`<span>${esc(l.words.join(' '))}</span>`.repeat(16);
-  $('track').appendChild(r);
-  return r;
- });
- active=-2;
- return true;
+ $('track').innerHTML=''; rows=lines.map((l,i)=>{const r=document.createElement('div');r.className='row';r.style.top=i*rowH+'px';r.innerHTML=`<span>${esc(l.words.join(' '))}</span>`.repeat(16);$('track').appendChild(r);return r;});
+ active=-2; return true;
 }
 function setActive(i){
- active=i;
- const c=Math.max(i,0);
+ active=i; const c=Math.max(i,0);
  $('track').style.transform=`translateY(${-(c*rowH+rowH/2)}px)`;
- rows.forEach((r,k)=>{
-  const d=Math.abs(k-c);
-  r.style.opacity=Math.max(.3,1-d*.12);
-  r.style.filter=d?`blur(${Math.min(d*.3,2)}px)`:'none';
- });
+ rows.forEach((r,k)=>{const d=Math.abs(k-c);r.style.opacity=Math.max(.3,1-d*.12);r.style.filter=d?`blur(${Math.min(d*.3,2)}px)`:'none';});
  $('cur').innerHTML=i<0?'':lines[i].words.map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
  $('nxt').textContent=lines[i+1]?lines[i+1].words.join(' '):'';
 }
-
 let prev=performance.now();
 function frame(now){
- const dt=Math.min(.05,(now-prev)/1000);prev=now;
+ const dt=Math.min(.05,(now-prev)/1000); prev=now;
  let t=audio.currentTime-offset;
- if(lines.length&&t>lines[0].t)t=lines[0].t+(t-lines[0].t)*+$('speed').value;
+ if(lines.length&&t>lines[0].t) t=lines[0].t+(t-lines[0].t)*+$('speed').value;
  if(lines.length){
-  let i=-1;
-  while(i+1<lines.length&&lines[i+1].t<=t)i++;
-  if(i!==active)setActive(i);
-  if(i>=0){
-   const l=lines[i];
-   [...$('cur').children].forEach((el,k)=>{
-    const a=l.wt[k],b=l.wt[k+1]??l.end;
-    const p=Math.max(0,Math.min(1,(t-a)/Math.max(.05,b-a)));
-    el.style.setProperty('--p',p*100+'%');
-    el.classList.toggle('now',t>=a&&t<b);
-   });
-  }
-  rows.forEach((r,k)=>{
-   const w=r.firstElementChild.offsetWidth||1;
-   r.pos=((r.pos||0)+dt*(k===active?22:12))%w;
-   r.style.transform=`translateX(${k%2?r.pos-w:-r.pos}px)`;
-  });
+  let i=-1; while(i+1<lines.length&&lines[i+1].t<=t) i++;
+  if(i!==active) setActive(i);
+  if(i>=0){const l=lines[i];[...$('cur').children].forEach((el,k)=>{
+   const a=l.wt[k], b=l.wt[k+1]??l.end, p=Math.max(0,Math.min(1,(t-a)/Math.max(.05,b-a)));
+   el.style.setProperty('--p',p*100+'%'); el.classList.toggle('now',t>=a&&t<b);
+  });}
+  rows.forEach((r,k)=>{const w=r.w||(r.w=r.firstElementChild.offsetWidth)||1;r.pos=((r.pos||0)+dt*(k===active?22:12))%w;r.style.transform=`translateX(${k%2?r.pos-w:-r.pos}px)`;});
  }
  $('bar').value=audio.duration?audio.currentTime/audio.duration*1000:0;
- $('tCur').textContent=fmt(audio.currentTime);
- $('tDur').textContent=fmt(audio.duration);
+ $('tCur').textContent=fmt(audio.currentTime); $('tDur').textContent=fmt(audio.duration);
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
-$('audioFile').onchange=e=>{
- const f=e.target.files[0];if(!f)return;
- if(audioURL)URL.revokeObjectURL(audioURL);
- audioURL=URL.createObjectURL(f);audio.src=audioURL;
- lines=[];$('track').innerHTML='';rows=[];$('cur').innerHTML='';
- if(!$('title').value)$('title').value=f.name.replace(/\.[^.]+$/,'');
- info();
-};
+$('audioFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(audioURL)URL.revokeObjectURL(audioURL);audioURL=URL.createObjectURL(f);audio.src=audioURL;lines=[];$('track').innerHTML='';rows=[];$('cur').innerHTML='';if(!$('title').value)$('title').value=f.name.replace(/\.[^.]+$/,'');info();};
 audio.onloadedmetadata=()=>$('durInfo').textContent='Gaaner length: '+fmt(audio.duration);
 audio.onerror=()=>alert('Ei audio file load holo na. mp3 / m4a / wav try koro.');
-$('lrcFile').onchange=async e=>{
- const f=e.target.files[0];if(!f)return;
- $('lyrics').value=await f.text();$('start').value=$('end').value='';
- ['lyrics','start','end'].forEach(k=>store.set(k,$(k).value));info();
-};
-['lyrics','title','artist','start','end'].forEach(k=>{
- const s=store.get(k);if(s!=null)$(k).value=s;
- $(k).addEventListener('input',()=>{store.set(k,$(k).value);info();});
-});
+$('lrcFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('lyrics').value=await f.text();$('start').value=$('end').value='';['lyrics','start','end'].forEach(k=>store.set(k,$(k).value));info();};
+['lyrics','title','artist','start','end'].forEach(k=>{const s=store.get(k);if(s!=null)$(k).value=s;$(k).addEventListener('input',()=>{store.set(k,$(k).value);info();});});
 const mark=id=>{$(id).value=stamp(audio.currentTime);store.set(id,$(id).value);};
-$('setStart').onclick=()=>mark('start');
-$('setEnd').onclick=()=>mark('end');
-
-$('go').onclick=()=>{
- if(!build())return;
- $('setup').style.display='none';
- audio.currentTime=Math.max(0,(toSec($('start').value)??0)-2);
- audio.play();
-};
+$('setStart').onclick=()=>mark('start'); $('setEnd').onclick=()=>mark('end');
+$('go').onclick=()=>{if(!build())return;$('setup').style.display='none';audio.currentTime=Math.max(0,(toSec($('start').value)??0)-2);audio.play();};
 $('cog').onclick=()=>$('setup').style.display='block';
-$('close').onclick=()=>$('setup').style.display='none';
+$('close').onclick=()=>{$('setup').style.display='none';};
 const toggle=()=>{if(audioURL)audio.paused?audio.play():audio.pause();};
-$('play').onclick=toggle;
-audio.onplay=()=>$('play').textContent='❚❚';
-audio.onpause=()=>$('play').textContent='▶';
+$('play').onclick=toggle; audio.onplay=()=>$('play').textContent='❚❚'; audio.onpause=()=>$('play').textContent='▶';
 $('bar').oninput=()=>{if(audio.duration)audio.currentTime=$('bar').value/1000*audio.duration;};
-
 $('save').onclick=()=>{
- const ls=parse($('lyrics').value),tm=readTimes();if(!tm)return;
+ const ls=parse($('lyrics').value), tm=readTimes(); if(!tm)return;
  if(!ls.every(l=>l.t!=null)&&!isFinite(audio.duration)){alert('Age music file dao');return;}
- const tl=timeline(ls,tm.s,tm.e,audio.duration||0);
- const adj=x=>tl[0].t+(x-tl[0].t)/+$('speed').value;
- const text=tl.map(l=>`[${stamp(adj(l.t))}] `+
-  l.words.map((w,i)=>`<${stamp(adj(l.wt[i]))}>${w}`).join(' ')).join('\n');
- const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
- a.download=($('title').value||'lyrics')+'.lrc';a.click();
+ const tl=timeline(ls,tm.s,tm.e,audio.duration||0), adj=x=>tl[0].t+(x-tl[0].t)/+$('speed').value;
+ const text=tl.map(l=>`[${stamp(adj(l.t))}] `+l.words.map((w,i)=>`<${stamp(adj(l.wt[i]))}>${w}`).join(' ')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=($('title').value||'lyrics')+'.lrc';a.click();
 };
 
-function setSpeed(v){
- $('speed').value=v;store.set('speed',v);
- $('spVal').textContent=Math.round(v*100)+'%';
-}
+function setSpeed(v){$('speed').value=v;store.set('speed',v);$('spVal').textContent=Math.round(v*100)+'%';}
 $('speed').oninput=()=>setSpeed($('speed').value);
 setSpeed(store.get('speed')||1);
 
-/* ---- LRCLIB lyric search ---- */
+/* ---- online lyrics search (LRCLIB) ---- */
 function useResult(x){
- $('lyrics').value=x.syncedLyrics||x.plainLyrics;
- $('start').value=$('end').value='';
- $('title').value=x.trackName||$('title').value;
- $('artist').value=x.artistName||'';
- offset=0;store.set('off',0);setSpeed(1);
+ $('lyrics').value=x.syncedLyrics||x.plainLyrics; $('start').value=$('end').value=''; $('title').value=x.trackName||$('title').value; $('artist').value=x.artistName||'';
+ offset=0; store.set('off',0); setSpeed(1);
  ['lyrics','title','artist','start','end'].forEach(k=>store.set(k,$(k).value));
- lines=[];rows=[];$('track').innerHTML='';$('cur').innerHTML='';
- $('nxt').textContent='▶ Chalao chapo';$('results').innerHTML='';
- $('findMsg').textContent=x.syncedLyrics
-  ?'✓ Synced lyrics boseche. Ebar ▶ Chalao chapo.'
-  :'Shudhu text paoa geche, timing nei. Shuru/shesh time dao ba tap-sync koro.';
- info();
+ lines=[]; rows=[]; $('track').innerHTML=''; $('cur').innerHTML=''; $('nxt').textContent='▶ Chalao chapo';
+ $('results').innerHTML=''; $('findMsg').textContent=x.syncedLyrics?'✓ Synced lyrics boseche. Ebar ▶ Chalao chapo.':'Shudhu text paoa geche, timing nei. Shuru/shesh time dao ba tap-sync koro.'; info();
 }
 $('find').onclick=async()=>{
- const title=$('title').value.trim(),artist=$('artist').value.trim(),msg=$('findMsg');
+ const title=$('title').value.trim(), artist=$('artist').value.trim(), msg=$('findMsg');
  if(!title){msg.textContent='Age gaaner naam likho.';return;}
- $('find').disabled=true;$('results').innerHTML='';msg.textContent='Khujchi…';
+ $('find').disabled=true; $('results').innerHTML=''; msg.textContent='Khujchi…';
  try{
-  const res=await fetch('https://lrclib.net/api/search?'+
-   new URLSearchParams(artist?{track_name:title,artist_name:artist}:{q:title}));
-  if(!res.ok)throw new Error(res.status);
-  const dur=audio.duration||0,gap=x=>dur?Math.abs((x.duration||0)-dur):0;
-  const list=(await res.json()).filter(x=>x.syncedLyrics||x.plainLyrics)
-   .sort((a,b)=>!!b.syncedLyrics-!!a.syncedLyrics||gap(a)-gap(b)).slice(0,6);
-  msg.textContent=list.length
-   ?'Ekta beche nao. Tomar gaaner length-er sathe mil ache emon-ta bhalo.'
-   :'Paoa jayni. Banan bodle ba shilpi chara abar khojo.';
-  list.forEach(x=>{
-   const b=document.createElement('button');
-   b.style.cssText='display:block;width:100%;text-align:left;margin-top:6px';
+  const res=await fetch('https://lrclib.net/api/search?'+new URLSearchParams(artist?{track_name:title,artist_name:artist}:{q:title}));
+  if(!res.ok) throw new Error(res.status);
+  const dur=audio.duration||0, gap=x=>dur?Math.abs((x.duration||0)-dur):0;
+  const list=(await res.json()).filter(x=>x.syncedLyrics||x.plainLyrics).sort((a,b)=>!!b.syncedLyrics-!!a.syncedLyrics||gap(a)-gap(b)).slice(0,6);
+  msg.textContent=list.length?'Ekta beche nao. Tomar gaaner length-er sathe mil ache emon-ta bhalo.':'Paoa jayni. Banan bodle ba shilpi chara abar khojo.';
+  list.forEach(x=>{const b=document.createElement('button');b.style.cssText='display:block;width:100%;text-align:left;margin-top:6px';
    b.textContent=`${x.trackName} · ${x.artistName} · ${fmt(x.duration)} · ${x.syncedLyrics?'✓ synced':'shudhu text'}${dur&&gap(x)<=3?' · length mile':''}`;
-   b.onclick=()=>useResult(x);$('results').appendChild(b);
-  });
+   b.onclick=()=>useResult(x);$('results').appendChild(b);});
  }catch(e){msg.textContent='Khoja gelo na. Internet check kore abar chesta koro.';}
  $('find').disabled=false;
 };
 
-/* ---- Tap sync ---- */
+/* ---- word-by-word: SyncLRC search + LrcSong link ---- */
+const SYNC_API='https://api.synclrc.dev';
+const hasWords=t=>typeof t==='string'&&/<\d+:\d+(\.\d+)?>/.test(t);
+async function getJSON(url){const r=await fetch(url);if(r.status===404)return null;if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
+$('findWord').onclick=async()=>{
+ const title=$('title').value.trim(), artist=$('artist').value.trim(), msg=$('wordMsg'), box=$('wordResults');
+ if(!title){msg.textContent='Age upore gaaner naam likho.';return;}
+ $('findWord').disabled=true;box.innerHTML='';msg.textContent='Khujchi…';
+ try{
+  const data=await getJSON(SYNC_API+'/search?'+new URLSearchParams({q:(title+' '+artist).trim(),limit:8}));
+  const list=data?.results||[];
+  msg.textContent=list.length?'Gaan beche nao. Word timing thakle boshe jabe.':'Paoa jayni. LrcSong try koro.';
+  list.forEach(x=>{
+   const b=document.createElement('button');b.style.cssText='display:block;width:100%;text-align:left;margin-top:6px';
+   b.textContent=[x.track,x.artist,x.duration?fmt(x.duration):'',x.lyrics?.karaoke?'✓ word':''].filter(Boolean).join(' · ');
+   b.onclick=async()=>{
+    msg.textContent='Lyrics anchi…';
+    try{
+     const d=await getJSON(`${SYNC_API}/lyrics/${encodeURIComponent(x.id)}?type=karaoke`);
+     const text=[d?.karaoke,d?.lyrics,x.lyrics?.karaoke].find(hasWords);
+     if(!text){msg.textContent='Ei gaaner word timing nei. Onno result ba LrcSong try koro.';return;}
+     useResult({syncedLyrics:text,trackName:x.track,artistName:x.artist});
+     box.innerHTML='';msg.textContent='✓ Word-by-word lyrics boseche. ▶ Chalao diye milie dekho.';
+    }catch(e){msg.textContent='Lyrics ana gelo na ('+e.message+'). Abar chesta koro.';}
+   };
+   box.appendChild(b);
+  });
+ }catch(e){msg.textContent='SyncLRC-te khoja gelo na ('+e.message+'). Internet check koro ba LrcSong try koro.';}
+ $('findWord').disabled=false;
+};
+$('lrcsong').onclick=()=>window.open('https://lrcsong.com/tools/lrc/ai-generator?lang=en','_blank','noopener');
+
+/* ---- tap sync ---- */
 function showSync(){
  const l=sync.ls[sync.i];
  $('syncInfo').textContent=`Line ${sync.i+1} / ${sync.ls.length} · protiti shobdo shuru howar muhurte tap koro`;
- $('syncLine').innerHTML=l.words.map((w,k)=>
-  `<span style="opacity:${k<sync.w?.35:1};text-decoration:${k===sync.w?'underline':'none'}">${esc(w)}</span>`
- ).join(' ');
+ $('syncLine').innerHTML=l.words.map((w,k)=>`<span style="opacity:${k<sync.w?.35:1};text-decoration:${k===sync.w?'underline':'none'}">${esc(w)}</span>`).join(' ');
  $('syncNext').textContent=sync.ls[sync.i+1]?.words.join(' ')||'';
 }
 function endSync(){sync=null;audio.pause();$('sync').style.display='none';}
@@ -583,35 +318,18 @@ function tap(){
  sync.ls[sync.i].wt.push(Math.max(0,audio.currentTime-.15));
  if(++sync.w>=sync.ls[sync.i].words.length){sync.i++;sync.w=0;}
  if(sync.i<sync.ls.length)return showSync();
- $('lyrics').value=sync.ls.map(l=>`[${stamp(l.wt[0])}] `+
-  l.words.map((w,i)=>`<${stamp(l.wt[i])}>${w}`).join(' ')).join('\n');
- $('start').value=$('end').value='';offset=0;store.set('off',0);setSpeed(1);
+ $('lyrics').value=sync.ls.map(l=>`[${stamp(l.wt[0])}] `+l.words.map((w,i)=>`<${stamp(l.wt[i])}>${w}`).join(' ')).join('\n');
+ $('start').value=$('end').value=''; offset=0; store.set('off',0); setSpeed(1);
  ['lyrics','start','end'].forEach(k=>store.set(k,$(k).value));
  endSync();info();alert('Timing set hoyeche. .lrc save kore rakho.');
 }
-function undo(){
- if(!sync)return;
- if(sync.w>0)sync.w--;
- else if(sync.i>0){sync.i--;sync.w=sync.ls[sync.i].words.length-1;}
- else return;
- sync.ls[sync.i].wt.pop();showSync();
-}
-$('goSync').onclick=()=>{
- const tm=readTimes();if(!tm)return;
- sync={ls:parse($('lyrics').value).map(l=>({words:l.words,wt:[]})),i:0,w:0};
- $('sync').style.display='block';document.activeElement.blur();
- audio.currentTime=Math.max(0,(tm.s||0)-3);audio.play();showSync();
-};
+function undo(){if(!sync)return;if(sync.w>0)sync.w--;else if(sync.i>0){sync.i--;sync.w=sync.ls[sync.i].words.length-1;}else return;sync.ls[sync.i].wt.pop();showSync();}
+$('goSync').onclick=()=>{const tm=readTimes();if(!tm)return;sync={ls:parse($('lyrics').value).map(l=>({words:l.words,wt:[]})),i:0,w:0};$('sync').style.display='block';document.activeElement.blur();audio.currentTime=Math.max(0,(tm.s||0)-3);audio.play();showSync();};
 $('tap').onclick=tap;$('undo').onclick=undo;$('cancel').onclick=endSync;
 $('syncPlay').onclick=()=>audio.paused?audio.play():audio.pause();
-
 addEventListener('keydown',e=>{
  if(e.target.matches('input,textarea'))return;
- if(sync){
-  if(e.code==='Space'){e.preventDefault();if(!e.repeat)tap();}
-  if(e.code==='Backspace'){e.preventDefault();undo();}
-  return;
- }
+ if(sync){if(e.code==='Space'){e.preventDefault();if(!e.repeat)tap();}if(e.code==='Backspace'){e.preventDefault();undo();}return;}
  if(e.code==='Space'){e.preventDefault();toggle();}
  if(e.key.toLowerCase()==='h')document.body.classList.toggle('hide');
  if(e.key==='['||e.key===']'){offset+=e.key===']'?.05:-.05;store.set('off',offset);}
@@ -619,39 +337,142 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if(sync&&e.code==='Space')e.preventDefault();});
 offset=+store.get('off')||0;
 
-/* ---- Design controls ---- */
-const vars={
- card_c:['--card',''],page_c:['--page',''],accent_c:['--accent',''],
- text_c:['--text',''],cardA:['--cardA',''],blur:['--cardBlur','px'],bgOp:['--bgOp','']
-};
-const dark=h=>{
- const n=parseInt(h.slice(1),16);
- return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)<128;
-};
-function apply(id){
- root.setProperty(vars[id][0],$(id).value+vars[id][1]);
- root.setProperty('--shadow',dark($('text_c').value)
-  ?'rgba(255,255,255,.7)':'rgba(0,0,0,.6)');
+/* ---- video export (offline render, WebCodecs) ---- */
+const MUXER='https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js';
+let stopExport=false, bgImage=null;
+const loadScript=src=>new Promise((ok,no)=>{const el=document.createElement('script');el.src=src;el.onload=ok;el.onerror=()=>{el.remove();no(new Error('Library load holo na. Internet check koro.'));};document.head.appendChild(el);});
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+function cover(x,img,l,t,w,h){const k=Math.max(w/img.width,h/img.height),sw=w/k,sh=h/k;x.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,l,t,w,h);}
+function wrap(x,words,max){const out=[[]];let used=0;const sp=x.measureText(' ').width;words.forEach((word,k)=>{const w=x.measureText(word).width;if(used&&used+sp+w>max){out.push([]);used=0;}const at=used?used+sp:0;out[out.length-1].push({word,k,x:at,w});used=at+w;});return out;}
+
+function makeRenderer(W,H,tl,dur){
+ const cv=canvas(W,H), x=cv.getContext('2d',{alpha:false});
+ const u=Math.min(W,H)/480, v=id=>$(id).value, title=$('title').value||'Gaan', artist=$('artist').value;
+ const rowFont=Math.round(46*u), rh=rowFont*1.55;
+ /* background rows are drawn once, then only moved: this keeps rendering fast */
+ const strips=tl.map(l=>{const text=l.words.join(' ').toUpperCase(), font=`400 ${rowFont}px Anton,Impact,sans-serif`;
+  let c=canvas(1,1).getContext('2d');c.font=font;const w=Math.ceil(c.measureText(text).width+rowFont*.5);
+  const s=canvas(Math.min(w,8000),Math.ceil(rh));c=s.getContext('2d');c.font=font;c.fillStyle=v('accent_c');c.textBaseline='middle';c.fillText(text,0,rh/2);return s;});
+ const pos=tl.map(()=>0), small=canvas(Math.ceil(W/8),Math.ceil(H/8)), sx=small.getContext('2d');
+ const shade=dark(v('text_c'))?'rgba(255,255,255,.7)':'rgba(0,0,0,.6)';
+ let scroll=null;
+ const curFont=Math.round(32*u), nxtFont=Math.round(23*u);
+ const cw=Math.min(W*.92,600*u), pad=24*u, inner=cw-pad*2;
+ const F=(weight,size)=>`${weight} ${size}px Inter,system-ui,sans-serif`;
+ /* fixed card height from the tallest line, so the card never jumps */
+ let curRows=1,nxtRows=1;tl.forEach(l=>{x.font=F(800,curFont);curRows=Math.max(curRows,wrap(x,l.words,inner).length);x.font=F(600,nxtFont);nxtRows=Math.max(nxtRows,wrap(x,l.words,inner).length);});
+ const ch=pad*2+70*u+curRows*curFont*1.35+16*u+nxtRows*nxtFont*1.35+50*u, cl=(W-cw)/2, ct=(H-ch)/2;
+
+ function draw(sec,t,dt){
+  let i=-1;while(i+1<tl.length&&tl[i+1].t<=t)i++;
+  const c=Math.max(i,0), target=c*rh+rh/2;
+  scroll=scroll==null?target:scroll+(target-scroll)*Math.min(1,dt*6);
+  x.globalAlpha=1;x.fillStyle=v('page_c');x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W/2,H*.4,0,W/2,H*.4,Math.max(W,H)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.7)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  strips.forEach((s,k)=>{const y=H/2+k*rh-scroll;if(y<-rh||y>H)return;
+   pos[k]=(pos[k]+dt*u*(k===i?22:12))%s.width;
+   x.globalAlpha=+v('bgOp')*Math.max(.3,1-Math.abs(k-c)*.12);
+   for(let px=k%2?pos[k]-s.width:-pos[k];px<W;px+=s.width)x.drawImage(s,px,y);});
+  x.globalAlpha=1;
+  /* card: blurred copy of the background */
+  sx.drawImage(cv,0,0,small.width,small.height);
+  x.save();x.beginPath();x.roundRect(cl,ct,cw,ch,22*u);x.clip();
+  const b=+v('blur')*u;x.filter=b?`blur(${b}px)`:'none';x.drawImage(small,0,0,W,H);x.filter='none';
+  if(bgImage)cover(x,bgImage,cl,ct,cw,ch);
+  x.globalAlpha=+v('cardA');x.fillStyle=v('card_c');x.fillRect(cl,ct,cw,ch);x.restore();
+  x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=u;x.beginPath();x.roundRect(cl,ct,cw,ch,22*u);x.stroke();
+  const col=v('text_c'), left=cl+pad;let y=ct+pad;
+  x.textBaseline='top';x.shadowColor=shade;x.shadowBlur=8*u;x.shadowOffsetY=2*u;x.fillStyle=col;
+  x.font=F(800,15*u);x.fillText(title,left,y,inner);y+=22*u;
+  x.globalAlpha=.75;x.font=F(400,13*u);x.fillText(artist,left,y,inner);x.globalAlpha=1;y+=48*u;
+  if(i>=0){const l=tl[i];x.font=F(800,curFont);
+   wrap(x,l.words,inner).forEach((row,r)=>row.forEach(o=>{
+    const a=l.wt[o.k], e=l.wt[o.k+1]??l.end, p=Math.max(0,Math.min(1,(t-a)/Math.max(.05,e-a))), on=t>=a&&t<e;
+    const wx=left+o.x, wy=y+r*curFont*1.35-(on?2*u:0);
+    x.globalAlpha=.38;x.fillText(o.word,wx,wy);x.globalAlpha=1;
+    if(p>0){x.save();x.beginPath();x.rect(wx-4*u,wy-6*u,4*u+o.w*p+(p===1?4*u:0),curFont*1.5);x.clip();x.fillText(o.word,wx,wy);x.restore();}
+   }));}
+  y+=curRows*curFont*1.35+16*u;
+  const n=tl[i+1];if(n){x.globalAlpha=.6;x.font=F(600,nxtFont);wrap(x,n.words,inner).forEach((row,r)=>row.forEach(o=>x.fillText(o.word,left+o.x,y+r*nxtFont*1.35)));x.globalAlpha=1;}
+  x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+  const by=ct+ch-pad-26*u;
+  x.globalAlpha=.3;x.fillRect(left,by,inner,4*u);x.globalAlpha=1;x.fillRect(left,by,inner*Math.min(1,sec/dur),4*u);
+  x.font=F(400,12*u);x.fillText(fmt(sec),left,by+14*u);x.textAlign='right';x.fillText(fmt(dur),left+inner,by+14*u);x.textAlign='left';
+ }
+ return {cv,draw};
 }
-Object.keys(vars).forEach(id=>{
- const s=store.get(id);if(s!=null)$(id).value=s;
- apply(id);
- $(id).addEventListener('input',()=>{
-  if(id==='card_c'){
-   $('text_c').value=dark($('card_c').value)?'#ffffff':'#140000';
-   store.set('text_c',$('text_c').value);apply('text_c');
+
+async function pick(Enc,list){for(const [name,cfg] of list){try{if((await Enc.isConfigSupported(cfg)).supported)return {name,cfg};}catch(e){}}return null;}
+
+async function exportVideo(){
+ const msg=$('expMsg'), file=$('audioFile').files[0], say=t=>msg.textContent=t;
+ if(!file){say('Age music file dao.');return;}
+ if(!window.VideoEncoder||!window.AudioEncoder){say('Ei browser-e video toiri kora jay na. Notun Chrome ba Edge-e kholo.');return;}
+ if(!parse($('lyrics').value).length){say('Age lyrics dao.');return;}
+ if(!build())return;
+ audio.pause();stopExport=false;
+ const bar=$('expBar');$('exp').disabled=true;$('expStop').hidden=false;bar.hidden=false;bar.value=0;$('expLink').hidden=true;
+ let venc,aenc,lock;
+ try{
+  say('Prostuti nicchi…');
+  try{lock=await navigator.wakeLock?.request('screen');}catch(e){}
+  if(!window.Mp4Muxer)await loadScript(MUXER);
+  await Promise.all([document.fonts.load('40px Anton'),document.fonts.load('800 30px Inter'),document.fonts.load('600 20px Inter'),document.fonts.load('400 14px Inter')]).catch(()=>{});
+  const src=$('cardImg').style.backgroundImage.match(/url\("(.*)"\)/);
+  bgImage=null;if(src){bgImage=new Image();bgImage.src=src[1];await bgImage.decode();}
+  const RATE=48000, ac=new OfflineAudioContext(2,1,RATE), pcm=await ac.decodeAudioData(await file.arrayBuffer());
+  const dur=pcm.duration, FPS=30, [W,H]=$('vSize').value.split('x').map(Number), speed=+$('speed').value;
+  const vp=await pick(VideoEncoder,['avc1.64002a','avc1.4d002a','avc1.42002a'].map(codec=>['avc',{codec,width:W,height:H,framerate:FPS,bitrate:Math.round(W*H*FPS*.12)}]));
+  if(!vp)throw new Error('Ei device H.264 video banate pare na. Chhoto size ba onno device try koro.');
+  const ap=await pick(AudioEncoder,[['aac','mp4a.40.2'],['opus','opus']].map(([n,codec])=>[n,{codec,sampleRate:RATE,numberOfChannels:2,bitrate:192000}]));
+  if(!ap)throw new Error('Ei browser audio encode korte pare na. Chrome try koro.');
+  const {Muxer,ArrayBufferTarget}=Mp4Muxer;
+  const muxer=new Muxer({target:new ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},audio:{codec:ap.name,sampleRate:RATE,numberOfChannels:2},fastStart:'in-memory'});
+  let failed=null;
+  venc=new VideoEncoder({output:(c,m)=>muxer.addVideoChunk(c,m),error:e=>failed=e});venc.configure(vp.cfg);
+  aenc=new AudioEncoder({output:(c,m)=>muxer.addAudioChunk(c,m),error:e=>failed=e});aenc.configure(ap.cfg);
+  const check=()=>{if(failed)throw failed;if(stopExport)throw new Error('Batil kora holo.');};
+  const drain=async enc=>{while(enc.encodeQueueSize>8){check();await new Promise(r=>setTimeout(r,4));}};
+
+  const L=pcm.getChannelData(0), R=pcm.getChannelData(pcm.numberOfChannels>1?1:0);
+  for(let at=0;at<pcm.length;at+=4096){
+   check();await drain(aenc);
+   const n=Math.min(4096,pcm.length-at), data=new Float32Array(n*2);data.set(L.subarray(at,at+n));data.set(R.subarray(at,at+n),n);
+   const frame=new AudioData({format:'f32-planar',sampleRate:RATE,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(at/RATE*1e6),data});
+   aenc.encode(frame);frame.close();
   }
-  store.set(id,$(id).value);apply(id);
- });
-});
-$('imgFile').onchange=e=>{
- const f=e.target.files[0];if(!f)return;
- if(imgURL)URL.revokeObjectURL(imgURL);
- imgURL=URL.createObjectURL(f);
- $('cardImg').style.backgroundImage=`url("${imgURL}")`;
-};
+  const r=makeRenderer(W,H,lines,dur), total=Math.ceil(dur*FPS);
+  for(let f=0;f<total;f++){
+   check();await drain(venc);
+   const sec=f/FPS;let t=sec-offset;if(t>lines[0].t)t=lines[0].t+(t-lines[0].t)*speed;
+   r.draw(sec,t,1/FPS);
+   const frame=new VideoFrame(r.cv,{timestamp:Math.round(f*1e6/FPS),duration:Math.round(1e6/FPS)});
+   venc.encode(frame,{keyFrame:f%(FPS*2)===0});frame.close();
+   if(f%15===0){bar.value=f/total;say(`Video toiri hocche… ${Math.floor(f/total*100)}%`);await new Promise(res=>setTimeout(res));}
+  }
+  await venc.flush();await aenc.flush();check();muxer.finalize();
+  const blob=new Blob([muxer.target.buffer],{type:'video/mp4'}), link=$('expLink');
+  if(link.href)URL.revokeObjectURL(link.href);
+  link.href=URL.createObjectURL(blob);link.download=($('title').value||'lyric-video').replace(/[\\/:*?"<>|]/g,'_')+'.mp4';link.hidden=false;link.click();
+  bar.value=1;say(`✓ Video ready (${(blob.size/1048576).toFixed(1)} MB). Downloads folder dekho.`+(ap.name==='opus'?' Note: audio Opus format-e ache; kono player-e shobdo na ashle VLC ba Chrome-e chalao.':''));
+ }catch(e){say('Hoyni: '+(e.message||e));}
+ finally{
+  [venc,aenc].forEach(c=>{if(c&&c.state!=='closed')c.close();});
+  lock?.release().catch(()=>{});
+  $('exp').disabled=false;$('expStop').hidden=true;
+ }
+}
+$('exp').onclick=exportVideo;$('expStop').onclick=()=>stopExport=true;
+
+/* ---- design ---- */
+const vars={card_c:['--card',''],page_c:['--page',''],accent_c:['--accent',''],text_c:['--text',''],cardA:['--cardA',''],blur:['--cardBlur','px'],bgOp:['--bgOp','']};
+const dark=h=>{const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)<128;};
+function apply(id){root.setProperty(vars[id][0],$(id).value+vars[id][1]);root.setProperty('--shadow',dark($('text_c').value)?'rgba(255,255,255,.7)':'rgba(0,0,0,.6)');}
+Object.keys(vars).forEach(id=>{const s=store.get(id);if(s!=null)$(id).value=s;apply(id);$(id).addEventListener('input',()=>{
+ if(id==='card_c'){$('text_c').value=dark($('card_c').value)?'#ffffff':'#140000';store.set('text_c',$('text_c').value);apply('text_c');}
+ store.set(id,$(id).value);apply(id);});});
+$('imgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(imgURL)URL.revokeObjectURL(imgURL);imgURL=URL.createObjectURL(f);$('cardImg').style.backgroundImage=`url("${imgURL}")`;};
 $('noImg').onclick=()=>{$('cardImg').style.backgroundImage='';$('imgFile').value='';};
 info();
 </script>
-</body>
-</html>
+</body></html>
